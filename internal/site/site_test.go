@@ -112,6 +112,42 @@ func TestValidateRejectsInvalidLinks(t *testing.T) {
 	}
 }
 
+func TestValidateCollectsMultipleErrors(t *testing.T) {
+	cfg := site.Config{
+		BaseURL: "not-a-url",
+		Profile: site.Profile{Name: ""},
+		Sections: []site.Section{
+			{
+				ID:     "bad",
+				Title:  "",
+				Accent: "purple",
+				Links: []site.Link{
+					{Title: "", URL: "javascript:alert(1)", Icon: "myspace"},
+				},
+			},
+		},
+	}
+
+	err := cfg.Validate()
+	if err == nil {
+		t.Fatal("expected combined validation error, got nil")
+	}
+	msg := err.Error()
+	for _, want := range []string{
+		"profile.name is required",
+		"base_url is invalid",
+		"sections[0].title is required",
+		`sections[0].accent "purple" is invalid`,
+		"sections[0].links[0].title is required",
+		`sections[0].links[0].icon "myspace" is unknown`,
+		"sections[0].links[0].url must be an http or https URL with a host",
+	} {
+		if !strings.Contains(msg, want) {
+			t.Errorf("combined error missing %q; got:\n%s", want, msg)
+		}
+	}
+}
+
 func TestBuildOutput(t *testing.T) {
 	cfgPath := filepath.Join("..", "..", "data", "site.json")
 	cfg, err := site.LoadFile(cfgPath)
@@ -183,7 +219,7 @@ func TestHandler(t *testing.T) {
 	}
 
 	t.Run("GET root", func(t *testing.T) {
-		req := httptest.NewRequest(http.MethodGet, "/", nil)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/", nil)
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
 		if rec.Code != http.StatusOK {
@@ -195,7 +231,7 @@ func TestHandler(t *testing.T) {
 	})
 
 	t.Run("GET asset", func(t *testing.T) {
-		req := httptest.NewRequest(http.MethodGet, "/assets/gopher.png", nil)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/assets/gopher.png", nil)
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
 		if rec.Code != http.StatusOK {
@@ -207,7 +243,7 @@ func TestHandler(t *testing.T) {
 	})
 
 	t.Run("GET missing returns 404", func(t *testing.T) {
-		req := httptest.NewRequest(http.MethodGet, "/missing", nil)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/missing", nil)
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
 		if rec.Code != http.StatusNotFound {

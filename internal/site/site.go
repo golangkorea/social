@@ -71,47 +71,48 @@ func LoadFile(path string) (Config, error) {
 
 // Validate checks that required fields, URLs, accents, and icon identifiers are valid.
 func (c Config) Validate() error {
+	var errs []error
 	if strings.TrimSpace(c.Profile.Name) == "" {
-		return errors.New("profile.name is required")
+		errs = append(errs, errors.New("profile.name is required"))
 	}
 	if err := validateHTTPURL("base_url", c.BaseURL); err != nil {
-		return err
+		errs = append(errs, err)
 	}
 	if strings.TrimSpace(c.RepoURL) != "" {
 		if err := validateHTTPURL("repo_url", c.RepoURL); err != nil {
-			return err
+			errs = append(errs, err)
 		}
 	}
 	if len(c.Sections) == 0 {
-		return errors.New("at least one section is required")
-	}
-
-	linkCount := 0
-	for si, sec := range c.Sections {
-		if strings.TrimSpace(sec.Title) == "" {
-			return fmt.Errorf("sections[%d].title is required", si)
-		}
-		if !slices.Contains(allowedAccents, sec.Accent) {
-			return fmt.Errorf("sections[%d].accent %q is invalid", si, sec.Accent)
-		}
-		for li, link := range sec.Links {
-			if strings.TrimSpace(link.Title) == "" {
-				return fmt.Errorf("sections[%d].links[%d].title is required", si, li)
+		errs = append(errs, errors.New("at least one section is required"))
+	} else {
+		linkCount := 0
+		for si, sec := range c.Sections {
+			if strings.TrimSpace(sec.Title) == "" {
+				errs = append(errs, fmt.Errorf("sections[%d].title is required", si))
 			}
-			if !HasIcon(link.Icon) {
-				return fmt.Errorf("sections[%d].links[%d].icon %q is unknown", si, li, link.Icon)
+			if !slices.Contains(allowedAccents, sec.Accent) {
+				errs = append(errs, fmt.Errorf("sections[%d].accent %q is invalid", si, sec.Accent))
 			}
-			field := fmt.Sprintf("sections[%d].links[%d].url", si, li)
-			if err := validateHTTPURL(field, link.URL); err != nil {
-				return err
+			for li, link := range sec.Links {
+				if strings.TrimSpace(link.Title) == "" {
+					errs = append(errs, fmt.Errorf("sections[%d].links[%d].title is required", si, li))
+				}
+				if !HasIcon(link.Icon) {
+					errs = append(errs, fmt.Errorf("sections[%d].links[%d].icon %q is unknown", si, li, link.Icon))
+				}
+				field := fmt.Sprintf("sections[%d].links[%d].url", si, li)
+				if err := validateHTTPURL(field, link.URL); err != nil {
+					errs = append(errs, err)
+				}
+				linkCount++
 			}
-			linkCount++
+		}
+		if linkCount == 0 {
+			errs = append(errs, errors.New("at least one link is required"))
 		}
 	}
-	if linkCount == 0 {
-		return errors.New("at least one link is required")
-	}
-	return nil
+	return errors.Join(errs...)
 }
 
 // AllLinks returns a flat slice of all links across all sections in display order.

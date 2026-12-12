@@ -10,6 +10,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"sync"
 	"time"
 )
 
@@ -27,23 +28,23 @@ var funcMap = template.FuncMap{
 	"iconSVG": IconSVG,
 }
 
+var templates = sync.OnceValue(func() *template.Template {
+	return template.Must(template.New("").Funcs(funcMap).ParseFS(embeddedFS, "templates/*.html"))
+})
+
 // RenderIndex renders index.html bytes from cfg and the provided copyright year.
 func RenderIndex(cfg Config, year int) ([]byte, error) {
-	return renderTemplate("templates/index.html", cfg, year)
+	return renderTemplate("index.html", cfg, year)
 }
 
 // RenderNotFound renders 404.html bytes from cfg and the provided copyright year.
 func RenderNotFound(cfg Config, year int) ([]byte, error) {
-	return renderTemplate("templates/404.html", cfg, year)
+	return renderTemplate("404.html", cfg, year)
 }
 
 func renderTemplate(name string, cfg Config, year int) ([]byte, error) {
 	if err := cfg.Validate(); err != nil {
 		return nil, err
-	}
-	tmpl, err := template.New(path.Base(name)).Funcs(funcMap).ParseFS(embeddedFS, name)
-	if err != nil {
-		return nil, fmt.Errorf("parse template %s: %w", name, err)
 	}
 	data := pageData{
 		Config:     cfg,
@@ -52,7 +53,7 @@ func renderTemplate(name string, cfg Config, year int) ([]byte, error) {
 		Year:       year,
 	}
 	var buf bytes.Buffer
-	if err := tmpl.Execute(&buf, data); err != nil {
+	if err := templates().ExecuteTemplate(&buf, name, data); err != nil {
 		return nil, fmt.Errorf("execute template %s: %w", name, err)
 	}
 	return buf.Bytes(), nil

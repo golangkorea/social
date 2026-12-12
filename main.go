@@ -69,21 +69,20 @@ func serve(addr, configPath, baseURLOverride string) error {
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
-	errCh := make(chan error, 1)
-	go func() {
-		log.Printf("Preview server listening on http://localhost%s (config: %s)", addr, configPath)
-		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-			errCh <- err
-		}
-		close(errCh)
-	}()
-
-	select {
-	case err := <-errCh:
-		return err
-	case <-ctx.Done():
+	shutdownErrCh := make(chan error, 1)
+	stopShutdown := context.AfterFunc(ctx, func() {
 		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
-		return srv.Shutdown(shutdownCtx)
+		shutdownErrCh <- srv.Shutdown(shutdownCtx)
+	})
+	defer stopShutdown()
+
+	log.Printf("Preview server listening on http://localhost%s (config: %s)", addr, configPath)
+	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return err
 	}
+	if ctx.Err() != nil {
+		return <-shutdownErrCh
+	}
+	return nil
 }
