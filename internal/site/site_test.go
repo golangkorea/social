@@ -160,7 +160,7 @@ func TestBuildOutput(t *testing.T) {
 		t.Fatalf("Build error = %v", err)
 	}
 
-	for _, rel := range []string{"index.html", "404.html", "robots.txt", ".nojekyll", filepath.Join("assets", "gopher.png")} {
+	for _, rel := range []string{"index.html", "404.html", "robots.txt", ".nojekyll", filepath.Join("assets", "logo.jpg")} {
 		p := filepath.Join(outDir, rel)
 		info, err := os.Stat(p)
 		if err != nil {
@@ -185,9 +185,9 @@ func TestBuildOutput(t *testing.T) {
 	for _, requiredFragment := range []string{
 		`property="og:title"`,
 		`property="og:image"`,
-		`https://golangkorea.github.io/social/assets/gopher.png`,
+		`https://golangkorea.github.io/social/assets/logo.jpg`,
 		`rel="noopener noreferrer"`,
-		`src="assets/gopher.png"`,
+		`src="assets/logo.jpg"`,
 	} {
 		if !strings.Contains(htmlStr, requiredFragment) {
 			t.Errorf("index.html missing required fragment %q", requiredFragment)
@@ -231,14 +231,14 @@ func TestHandler(t *testing.T) {
 	})
 
 	t.Run("GET asset", func(t *testing.T) {
-		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/assets/gopher.png", nil)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/assets/logo.jpg", nil)
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
 		if rec.Code != http.StatusOK {
-			t.Fatalf("GET /assets/gopher.png status = %d, want 200", rec.Code)
+			t.Fatalf("GET /assets/logo.jpg status = %d, want 200", rec.Code)
 		}
-		if !bytes.HasPrefix(rec.Body.Bytes(), []byte("\x89PNG")) {
-			t.Fatal("GET /assets/gopher.png did not return PNG header")
+		if !bytes.HasPrefix(rec.Body.Bytes(), []byte("\xff\xd8\xff")) {
+			t.Fatal("GET /assets/logo.jpg did not return JPEG header")
 		}
 	})
 

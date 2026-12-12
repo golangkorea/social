@@ -6,8 +6,8 @@
     "handle": "@golangkorea",
     "tagline": "한국 Go 언어 개발자 커뮤니티 · 공식 소셜 & 커뮤니티 채널",
     "badge": "OFFICIAL LINKS / SEOUL, KR",
-    "avatar_path": "assets/gopher.png",
-    "avatar_alt": "GDG Golang Korea Gophers"
+    "avatar_path": "assets/logo.jpg",
+    "avatar_alt": "GDG Golang Korea Logo"
   },
   "sections": [
     {
