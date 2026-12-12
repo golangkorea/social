@@ -9,6 +9,19 @@
     "avatar_path": "assets/logo.jpg",
     "avatar_alt": "GDG Golang Korea Logo"
   },
+  "announcement": {
+    "badge": "RECRUITING · 상시모집",
+    "title": "GDG Golang Korea 운영진 상시모집",
+    "subtitle": "함께 Go 커뮤니티를 만들어갈 운영진을 기다립니다",
+    "button_text": "운영진 지원하기",
+    "url": "https://forms.gle/jbKQ3msvkw945q1YA",
+    "ticker": [
+      "LIVE · GDG Golang Korea 운영진 상시모집",
+      "OPEN · Go 커뮤니티와 함께 성장할 오거나이저를 찾습니다",
+      "APPLY · 행사 기획 · 콘텐츠 · 커뮤니티 운영 참여하기",
+      "JOIN US · forms.gle/jbKQ3msvkw945q1YA"
+    ]
+  },
   "sections": [
     {
       "id": "community",

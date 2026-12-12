@@ -14,10 +14,21 @@ var allowedAccents = []string{"", "cyan", "yellow", "pink", "green"}
 
 // Config holds the complete site configuration loaded from JSON.
 type Config struct {
-	BaseURL  string    `json:"base_url"`
-	RepoURL  string    `json:"repo_url"`
-	Profile  Profile   `json:"profile"`
-	Sections []Section `json:"sections"`
+	BaseURL      string        `json:"base_url"`
+	RepoURL      string        `json:"repo_url"`
+	Profile      Profile       `json:"profile"`
+	Announcement *Announcement `json:"announcement,omitzero"`
+	Sections     []Section     `json:"sections"`
+}
+
+// Announcement configures an optional top marquee ticker and spotlight CTA button.
+type Announcement struct {
+	Badge      string   `json:"badge"`
+	Title      string   `json:"title"`
+	Subtitle   string   `json:"subtitle"`
+	ButtonText string   `json:"button_text"`
+	URL        string   `json:"url"`
+	Ticker     []string `json:"ticker"`
 }
 
 // Profile describes the community identity shown in the hero section.
@@ -80,6 +91,17 @@ func (c Config) Validate() error {
 	}
 	if strings.TrimSpace(c.RepoURL) != "" {
 		if err := validateHTTPURL("repo_url", c.RepoURL); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	if c.Announcement != nil {
+		if strings.TrimSpace(c.Announcement.Title) == "" {
+			errs = append(errs, errors.New("announcement.title is required"))
+		}
+		if strings.TrimSpace(c.Announcement.ButtonText) == "" {
+			errs = append(errs, errors.New("announcement.button_text is required"))
+		}
+		if err := validateHTTPURL("announcement.url", c.Announcement.URL); err != nil {
 			errs = append(errs, err)
 		}
 	}

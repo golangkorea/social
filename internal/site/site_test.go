@@ -45,6 +45,12 @@ func TestLoadProjectConfig(t *testing.T) {
 			t.Errorf("missing expected URL %q in data/site.json", wantURL)
 		}
 	}
+	if cfg.Announcement == nil {
+		t.Fatal("expected Announcement to be configured in data/site.json")
+	}
+	if got, want := cfg.Announcement.URL, "https://forms.gle/jbKQ3msvkw945q1YA"; got != want {
+		t.Errorf("Announcement.URL = %q, want %q", got, want)
+	}
 }
 
 func TestValidateRejectsInvalidLinks(t *testing.T) {
@@ -97,6 +103,26 @@ func TestValidateRejectsInvalidLinks(t *testing.T) {
 			name: "invalid accent",
 			mutate: func(c *site.Config) {
 				c.Sections[0].Accent = "purple"
+			},
+		},
+		{
+			name: "invalid announcement url",
+			mutate: func(c *site.Config) {
+				c.Announcement = &site.Announcement{
+					Title:      "운영진 모집",
+					ButtonText: "지원하기",
+					URL:        "javascript:alert(1)",
+				}
+			},
+		},
+		{
+			name: "empty announcement title",
+			mutate: func(c *site.Config) {
+				c.Announcement = &site.Announcement{
+					Title:      " ",
+					ButtonText: "지원하기",
+					URL:        "https://forms.gle/jbKQ3msvkw945q1YA",
+				}
 			},
 		},
 	}
@@ -193,6 +219,10 @@ func TestBuildOutput(t *testing.T) {
 		`prefers-color-scheme: dark`,
 		`id="theme-toggle-btn"`,
 		`data-theme`,
+		`https://forms.gle/jbKQ3msvkw945q1YA`,
+		`GDG Golang Korea 운영진 상시모집`,
+		`class="ticker-bar"`,
+		`class="recruit-cta"`,
 	} {
 		if !strings.Contains(htmlStr, requiredFragment) {
 			t.Errorf("index.html missing required fragment %q", requiredFragment)

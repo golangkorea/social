@@ -19,6 +19,12 @@
 
 ## 공식 소셜 & 커뮤니티 채널
 
+### 운영진 모집
+
+| 항목 | 설명 | 링크 |
+| :--- | :--- | :--- |
+| **GDG Golang Korea 운영진 상시모집** | 함께 Go 커뮤니티를 만들어갈 운영진 지원 폼 | https://forms.gle/jbKQ3msvkw945q1YA |
+
 ### 실시간 커뮤니티
 
 | 플랫폼 | 설명 | 링크 |
@@ -134,6 +140,7 @@ go run . -out dist
 - **지원되는 `icon` 키**: `discord`, `slack`, `github`, `instagram`, `threads`, `x`, `facebook`, `linkedin`
 - **지원되는 `accent` 색상**: `cyan`, `yellow`, `pink`, `green` (생략 가능)
 - **URL 규칙**: `http://` 또는 `https://` 스킴과 유효한 호스트를 가진 URL만 허용됩니다.
+- **상단 티커 & CTA 배너 (`announcement`)**: `badge`, `title`, `subtitle`, `button_text`, `url`, `ticker[]`를 설정하면 페이지 최상단 전광판 마퀴(Marquee)와 상단 지원 버튼 배너가 함께 렌더링됩니다.
 
 ---
 
