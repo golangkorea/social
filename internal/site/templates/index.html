@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.Config.Profile.Name}} · Official Social Links</title>
+  <meta name="description" content="{{.Config.Profile.Tagline}}">
+  <link rel="canonical" href="{{.Config.BaseURL}}">
+  <link rel="icon" type="image/png" href="{{.Config.Profile.AvatarPath}}">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{.Config.Profile.Name}}">
+  <meta property="og:title" content="{{.Config.Profile.Name}} · 공식 링크 모음">
+  <meta property="og:description" content="{{.Config.Profile.Tagline}}">
+  <meta property="og:url" content="{{.Config.BaseURL}}">
+  {{- if .OGImageURL}}
+  <meta property="og:image" content="{{.OGImageURL}}">
+  {{- end}}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{.Config.Profile.Name}} · 공식 링크 모음">
+  <meta name="twitter:description" content="{{.Config.Profile.Tagline}}">
+  {{- if .OGImageURL}}
+  <meta name="twitter:image" content="{{.OGImageURL}}">
+  {{- end}}
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('golangkorea-social-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --bg-dot: rgba(30, 30, 30, 0.11);
+      --surface: #FFFFFF;
+      --surface-muted: #F1F1ED;
+      --ink: #1E1E1E;
+      --ink-muted: #525252;
+      --border: #1E1E1E;
+      --divider: #D4D4CE;
+      --shadow: #1E1E1E;
+
+      --accent-cyan: #CAEEF3;
+      --accent-yellow: #FFE083;
+      --accent-pink: #FBE3E7;
+      --accent-green: #D9F3E0;
+      --gopher-blue: #00ADD8;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121417;
+      --bg-dot: rgba(255, 255, 255, 0.08);
+      --surface: #1B1F24;
+      --surface-muted: #242A31;
+      --ink: #F2F4F7;
+      --ink-muted: #A6B0BC;
+      --border: #3B434E;
+      --divider: #2D333B;
+      --shadow: #000000;
+
+      --accent-cyan: #164852;
+      --accent-yellow: #594718;
+      --accent-pink: #522833;
+      --accent-green: #1B472D;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      word-break: keep-all;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .shell {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid var(--divider);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .google-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .google-dots span {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid #1E1E1E;
+    }
+
+    .dot-blue { background-color: #4285F4; }
+    .dot-red { background-color: #EA4335; }
+    .dot-yellow { background-color: #FBBC04; }
+    .dot-green { background-color: #34A853; }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--shadow);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    .pill-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+
+    .pill-btn:focus-visible,
+    .dock-item:focus-visible,
+    .link-card:focus-visible,
+    .footer-link:focus-visible {
+      outline: 2.5px solid var(--gopher-blue);
+      outline-offset: 2px;
+    }
+
+    .pill-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .theme-icon-sun { display: none; }
+    [data-theme="dark"] .theme-icon-sun { display: block; }
+    [data-theme="dark"] .theme-icon-moon { display: none; }
+
+    /* Hero Card */
+    .hero-card {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px 18px;
+      box-shadow: 4px 4px 0 var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-frame {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 5vw, 27px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .handle-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background-color: var(--accent-yellow);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .hero-tagline {
+      margin: 14px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Quick-Access Dock */
+    .quick-dock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--divider);
+    }
+
+    .dock-item {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-muted);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .dock-item:hover {
+      transform: translateY(-2px);
+      background-color: var(--accent-cyan);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .dock-item svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Sections */
+    .link-section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .section-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background-color: var(--accent-cyan);
+    }
+
+    .section-pill.accent-yellow { background-color: var(--accent-yellow); }
+    .section-pill.accent-pink { background-color: var(--accent-pink); }
+    .section-pill.accent-green { background-color: var(--accent-green); }
+
+    .section-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Tactile Neo-Brutalist Link Card */
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 15px;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: 3px 3px 0 var(--shadow);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .link-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--shadow);
+    }
+
+    .link-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .icon-badge svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Platform-tinted icon badges */
+    .icon-discord   { background-color: #EEF0FF; color: #5865F2; }
+    .icon-slack     { background-color: #F7EDF7; color: #4A154B; }
+    .icon-github    { background-color: #F0F2F4; color: #181717; }
+    .icon-instagram { background-color: #FDECEF; color: #D62976; }
+    .icon-threads   { background-color: #F2F2F2; color: #101010; }
+    .icon-x         { background-color: #EFF1F3; color: #0F1419; }
+    .icon-facebook  { background-color: #EAF2FF; color: #1877F2; }
+    .icon-linkedin  { background-color: #E8F2FC; color: #0A66C2; }
+
+    [data-theme="dark"] .icon-discord   { background-color: #24294A; color: #9BA5FF; }
+    [data-theme="dark"] .icon-slack     { background-color: #3B1E3D; color: #F0A3F2; }
+    [data-theme="dark"] .icon-github    { background-color: #262B32; color: #F0F6FC; }
+    [data-theme="dark"] .icon-instagram { background-color: #421E2D; color: #FF7AB2; }
+    [data-theme="dark"] .icon-threads   { background-color: #262A2F; color: #F5F5F5; }
+    [data-theme="dark"] .icon-x         { background-color: #22272E; color: #F5F8FA; }
+    [data-theme="dark"] .icon-facebook  { background-color: #1B304F; color: #6EA8FF; }
+    [data-theme="dark"] .icon-linkedin  { background-color: #17324A; color: #66B2FF; }
+
+    .link-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .link-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+    }
+
+    .link-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .link-handle {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .link-subtitle {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .link-arrow {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translate(2px, -2px);
+      background-color: var(--accent-yellow);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-link {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background-color: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--gopher-blue);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 100;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 440px) {
+      .hero-top {
+        align-items: flex-start;
+      }
+
+      .avatar-frame {
+        width: 72px;
+        height: 72px;
+      }
+
+      .link-subtitle {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-mark">
+        <span class="google-dots" aria-hidden="true">
+          <span class="dot-blue"></span>
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-green"></span>
+        </span>
+        <span class="brand-name">{{.Config.Profile.Name}}</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="copy-link-btn" aria-label="페이지 링크 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>링크 복사</span>
+        </button>
+
+        <button type="button" class="pill-btn" id="theme-toggle-btn" aria-label="다크/라이트 테마 전환">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Profile Card -->
+    <section class="hero-card" aria-label="커뮤니티 프로필">
+      <div class="hero-top">
+        {{- if .Config.Profile.AvatarPath}}
+        <div class="avatar-frame">
+          <img src="{{.Config.Profile.AvatarPath}}" alt="{{.Config.Profile.AvatarAlt}}">
+        </div>
+        {{- end}}
+        <div class="hero-meta">
+          {{- if .Config.Profile.Badge}}
+          <span class="hero-eyebrow">{{.Config.Profile.Badge}}</span>
+          {{- end}}
+          <h1 class="hero-title">{{.Config.Profile.Name}}</h1>
+          {{- if .Config.Profile.Handle}}
+          <span class="handle-pill">{{.Config.Profile.Handle}}</span>
+          {{- end}}
+        </div>
+      </div>
+
+      {{- if .Config.Profile.Tagline}}
+      <p class="hero-tagline">{{.Config.Profile.Tagline}}</p>
+      {{- end}}
+
+      <nav class="quick-dock" aria-label="소셜 채널 빠른 이동">
+        {{- range .AllLinks}}
+        <a class="dock-item" href="{{.URL}}" target="_blank" rel="noopener noreferrer" title="{{.Title}}" aria-label="{{.Title}}">
+          {{iconSVG .Icon}}
+        </a>
+        {{- end}}
+      </nav>
+    </section>
+
+    <!-- Link Sections -->
+    {{- range .Config.Sections}}
+    <section class="link-section" aria-labelledby="section-{{.ID}}">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span id="section-{{.ID}}" class="section-pill{{if .Accent}} accent-{{.Accent}}{{end}}">{{.Title}}</span>
+        </div>
+        {{- if .Label}}
+        <span class="section-label">{{.Label}}</span>
+        {{- end}}
+      </div>
+
+      <div class="card-stack">
+        {{- range .Links}}
+        <a class="link-card" href="{{.URL}}" target="_blank" rel="noopener noreferrer">
+          <span class="icon-badge icon-{{.Icon}}" aria-hidden="true">
+            {{iconSVG .Icon}}
+          </span>
+          <span class="link-body">
+            <span class="link-title-row">
+              <span class="link-title">{{.Title}}</span>
+              {{- if .Handle}}
+              <span class="link-handle">{{.Handle}}</span>
+              {{- end}}
+            </span>
+            {{- if .Subtitle}}
+            <span class="link-subtitle">{{.Subtitle}}</span>
+            {{- end}}
+          </span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        {{- end}}
+      </div>
+    </section>
+    {{- end}}
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-meta">
+        Built with Go · Hosted on GitHub Pages
+        {{- if .Config.RepoURL}}
+        · <a class="footer-link" href="{{.Config.RepoURL}}" target="_blank" rel="noopener noreferrer">Source</a>
+        {{- end}}
+      </div>
+      <div>© {{.Year}} {{.Config.Profile.Name}}</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('golangkorea-social-theme', next);
+          } catch (_) {}
+        });
+      }
+
+      var copyBtn = document.getElementById('copy-link-btn');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('visible');
+        }, 2000);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var url = window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(
+              function () { showToast('링크가 복사되었습니다!'); },
+              function () { showToast(url); }
+            );
+          } else {
+            showToast(url);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

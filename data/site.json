@@ -1,0 +1,101 @@
+{
+  "base_url": "https://golangkorea.github.io/social/",
+  "repo_url": "https://github.com/golangkorea/social",
+  "profile": {
+    "name": "GDG Golang Korea",
+    "handle": "@golangkorea",
+    "tagline": "한국 Go 언어 개발자 커뮤니티 · 공식 소셜 & 커뮤니티 채널",
+    "badge": "OFFICIAL LINKS / SEOUL, KR",
+    "avatar_path": "assets/gopher.png",
+    "avatar_alt": "GDG Golang Korea Gophers"
+  },
+  "sections": [
+    {
+      "id": "community",
+      "title": "실시간 커뮤니티",
+      "label": "COMMUNITY",
+      "accent": "cyan",
+      "links": [
+        {
+          "title": "Discord",
+          "subtitle": "실시간 대화 · Q&A · 스터디",
+          "handle": "discord.gg/v75QvczKCh",
+          "url": "https://discord.gg/v75QvczKCh",
+          "icon": "discord"
+        },
+        {
+          "title": "Slack",
+          "subtitle": "Gophers Korea 워크스페이스 초대",
+          "handle": "golang-korea.slack.com",
+          "url": "https://app.slack.com/t/golang-korea/join/Hc9Cghwdb6p",
+          "icon": "slack"
+        },
+        {
+          "title": "GitHub",
+          "subtitle": "오픈소스 · 행사 자료 · 커뮤니티 프로젝트",
+          "handle": "github.com/golangkorea",
+          "url": "https://github.com/golangkorea",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "title": "소셜 미디어",
+      "label": "SOCIAL MEDIA",
+      "accent": "yellow",
+      "links": [
+        {
+          "title": "Instagram",
+          "subtitle": "카드뉴스 · 행사 소식 · 현장 스케치",
+          "handle": "@golang.korea",
+          "url": "https://www.instagram.com/golang.korea/",
+          "icon": "instagram"
+        },
+        {
+          "title": "Threads",
+          "subtitle": "Go 생태계 소식 · 짧은 기술 브리핑",
+          "handle": "@golang.korea",
+          "url": "https://www.threads.com/@golang.korea?hl=ko",
+          "icon": "threads"
+        },
+        {
+          "title": "X (Twitter)",
+          "subtitle": "실시간 공지 · 글로벌 Go 뉴스",
+          "handle": "@GolangKorea",
+          "url": "https://x.com/GolangKorea",
+          "icon": "x"
+        },
+        {
+          "title": "Facebook",
+          "subtitle": "공식 페이지 · 커뮤니티 소식",
+          "handle": "facebook.com/gdggo",
+          "url": "https://www.facebook.com/gdggo",
+          "icon": "facebook"
+        }
+      ]
+    },
+    {
+      "id": "linkedin",
+      "title": "링크드인 네트워킹",
+      "label": "LINKEDIN",
+      "accent": "pink",
+      "links": [
+        {
+          "title": "LinkedIn 공식 페이지",
+          "subtitle": "GDG Golang Korea 공식 페이지",
+          "handle": "company/gdg-golang-korea",
+          "url": "https://www.linkedin.com/company/gdg-golang-korea/",
+          "icon": "linkedin"
+        },
+        {
+          "title": "LinkedIn 커뮤니티 그룹",
+          "subtitle": "한국 Go 개발자 네트워킹 그룹",
+          "handle": "groups/14515625",
+          "url": "https://www.linkedin.com/groups/14515625/",
+          "icon": "linkedin"
+        }
+      ]
+    }
+  ]
+}

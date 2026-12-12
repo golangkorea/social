@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 · {{.Config.Profile.Name}}</title>
+  <link rel="icon" type="image/png" href="{{.Config.Profile.AvatarPath}}">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('golangkorea-social-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --bg-dot: rgba(30, 30, 30, 0.11);
+      --surface: #FFFFFF;
+      --ink: #1E1E1E;
+      --ink-muted: #525252;
+      --border: #1E1E1E;
+      --shadow: #1E1E1E;
+      --accent-cyan: #CAEEF3;
+      --accent-yellow: #FFE083;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121417;
+      --bg-dot: rgba(255, 255, 255, 0.08);
+      --surface: #1B1F24;
+      --ink: #F2F4F7;
+      --ink-muted: #A6B0BC;
+      --border: #3B434E;
+      --shadow: #000000;
+      --accent-cyan: #164852;
+      --accent-yellow: #594718;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+
+    .gopher {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 16px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background-color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gopher img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .code {
+      display: inline-block;
+      padding: 2px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background-color: var(--accent-yellow);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background-color: var(--accent-yellow);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 var(--shadow);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .home-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    {{- if .Config.Profile.AvatarPath}}
+    <div class="gopher">
+      <img src="{{.Config.Profile.AvatarPath}}" alt="{{.Config.Profile.AvatarAlt}}">
+    </div>
+    {{- end}}
+    <div class="code">404 NOT FOUND</div>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>{{.Config.Profile.Name}}의 모든 공식 소셜 &amp; 커뮤니티 링크는 홈에서 확인할 수 있습니다.</p>
+    <a class="home-btn" href="./">홈으로 돌아가기</a>
+  </main>
+</body>
+</html>
