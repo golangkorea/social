@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{.Config.Profile.Name}} · Official Social Links</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F7F5" id="meta-theme-color">
   <meta name="description" content="{{.Config.Profile.Tagline}}">
   <link rel="canonical" href="{{.Config.BaseURL}}">
   <link rel="icon" type="image/jpeg" href="{{.Config.Profile.AvatarPath}}">
@@ -36,12 +38,17 @@
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var theme = saved || (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#121417' : '#F7F7F5');
+        }
       } catch (_) {}
     })();
   </script>
 
   <style>
     :root {
+      color-scheme: light;
       --bg: #F7F7F5;
       --bg-dot: rgba(30, 30, 30, 0.11);
       --surface: #FFFFFF;
@@ -57,9 +64,19 @@
       --accent-pink: #FBE3E7;
       --accent-green: #D9F3E0;
       --gopher-blue: #00ADD8;
+
+      --badge-discord-bg: #EEF0FF;   --badge-discord-fg: #5865F2;
+      --badge-slack-bg: #F7EDF7;     --badge-slack-fg: #4A154B;
+      --badge-github-bg: #F0F2F4;    --badge-github-fg: #181717;
+      --badge-instagram-bg: #FDECEF; --badge-instagram-fg: #D62976;
+      --badge-threads-bg: #F2F2F2;   --badge-threads-fg: #101010;
+      --badge-x-bg: #EFF1F3;         --badge-x-fg: #0F1419;
+      --badge-facebook-bg: #EAF2FF;  --badge-facebook-fg: #1877F2;
+      --badge-linkedin-bg: #E8F2FC;  --badge-linkedin-fg: #0A66C2;
     }
 
     [data-theme="dark"] {
+      color-scheme: dark;
       --bg: #121417;
       --bg-dot: rgba(255, 255, 255, 0.08);
       --surface: #1B1F24;
@@ -74,6 +91,44 @@
       --accent-yellow: #594718;
       --accent-pink: #522833;
       --accent-green: #1B472D;
+
+      --badge-discord-bg: #24294A;   --badge-discord-fg: #9BA5FF;
+      --badge-slack-bg: #3B1E3D;     --badge-slack-fg: #F0A3F2;
+      --badge-github-bg: #262B32;    --badge-github-fg: #F0F6FC;
+      --badge-instagram-bg: #421E2D; --badge-instagram-fg: #FF7AB2;
+      --badge-threads-bg: #262A2F;   --badge-threads-fg: #F5F5F5;
+      --badge-x-bg: #22272E;         --badge-x-fg: #F5F8FA;
+      --badge-facebook-bg: #1B304F;  --badge-facebook-fg: #6EA8FF;
+      --badge-linkedin-bg: #17324A;  --badge-linkedin-fg: #66B2FF;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #121417;
+        --bg-dot: rgba(255, 255, 255, 0.08);
+        --surface: #1B1F24;
+        --surface-muted: #242A31;
+        --ink: #F2F4F7;
+        --ink-muted: #A6B0BC;
+        --border: #3B434E;
+        --divider: #2D333B;
+        --shadow: #000000;
+
+        --accent-cyan: #164852;
+        --accent-yellow: #594718;
+        --accent-pink: #522833;
+        --accent-green: #1B472D;
+
+        --badge-discord-bg: #24294A;   --badge-discord-fg: #9BA5FF;
+        --badge-slack-bg: #3B1E3D;     --badge-slack-fg: #F0A3F2;
+        --badge-github-bg: #262B32;    --badge-github-fg: #F0F6FC;
+        --badge-instagram-bg: #421E2D; --badge-instagram-fg: #FF7AB2;
+        --badge-threads-bg: #262A2F;   --badge-threads-fg: #F5F5F5;
+        --badge-x-bg: #22272E;         --badge-x-fg: #F5F8FA;
+        --badge-facebook-bg: #1B304F;  --badge-facebook-fg: #6EA8FF;
+        --badge-linkedin-bg: #17324A;  --badge-linkedin-fg: #66B2FF;
+      }
     }
 
     *, *::before, *::after {
@@ -199,9 +254,19 @@
       flex-shrink: 0;
     }
 
-    .theme-icon-sun { display: none; }
-    [data-theme="dark"] .theme-icon-sun { display: block; }
-    [data-theme="dark"] .theme-icon-moon { display: none; }
+    .theme-icon-sun,
+    .theme-label-light { display: none; }
+    [data-theme="dark"] .theme-icon-sun,
+    [data-theme="dark"] .theme-label-light { display: inline; }
+    [data-theme="dark"] .theme-icon-moon,
+    [data-theme="dark"] .theme-label-dark { display: none; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-icon-sun,
+      :root:not([data-theme="light"]) .theme-label-light { display: inline; }
+      :root:not([data-theme="light"]) .theme-icon-moon,
+      :root:not([data-theme="light"]) .theme-label-dark { display: none; }
+    }
 
     /* Hero Card */
     .hero-card {
@@ -411,23 +476,14 @@
     }
 
     /* Platform-tinted icon badges */
-    .icon-discord   { background-color: #EEF0FF; color: #5865F2; }
-    .icon-slack     { background-color: #F7EDF7; color: #4A154B; }
-    .icon-github    { background-color: #F0F2F4; color: #181717; }
-    .icon-instagram { background-color: #FDECEF; color: #D62976; }
-    .icon-threads   { background-color: #F2F2F2; color: #101010; }
-    .icon-x         { background-color: #EFF1F3; color: #0F1419; }
-    .icon-facebook  { background-color: #EAF2FF; color: #1877F2; }
-    .icon-linkedin  { background-color: #E8F2FC; color: #0A66C2; }
-
-    [data-theme="dark"] .icon-discord   { background-color: #24294A; color: #9BA5FF; }
-    [data-theme="dark"] .icon-slack     { background-color: #3B1E3D; color: #F0A3F2; }
-    [data-theme="dark"] .icon-github    { background-color: #262B32; color: #F0F6FC; }
-    [data-theme="dark"] .icon-instagram { background-color: #421E2D; color: #FF7AB2; }
-    [data-theme="dark"] .icon-threads   { background-color: #262A2F; color: #F5F5F5; }
-    [data-theme="dark"] .icon-x         { background-color: #22272E; color: #F5F8FA; }
-    [data-theme="dark"] .icon-facebook  { background-color: #1B304F; color: #6EA8FF; }
-    [data-theme="dark"] .icon-linkedin  { background-color: #17324A; color: #66B2FF; }
+    .icon-discord   { background-color: var(--badge-discord-bg); color: var(--badge-discord-fg); }
+    .icon-slack     { background-color: var(--badge-slack-bg); color: var(--badge-slack-fg); }
+    .icon-github    { background-color: var(--badge-github-bg); color: var(--badge-github-fg); }
+    .icon-instagram { background-color: var(--badge-instagram-bg); color: var(--badge-instagram-fg); }
+    .icon-threads   { background-color: var(--badge-threads-bg); color: var(--badge-threads-fg); }
+    .icon-x         { background-color: var(--badge-x-bg); color: var(--badge-x-fg); }
+    .icon-facebook  { background-color: var(--badge-facebook-bg); color: var(--badge-facebook-fg); }
+    .icon-linkedin  { background-color: var(--badge-linkedin-bg); color: var(--badge-linkedin-fg); }
 
     .link-body {
       min-width: 0;
@@ -583,7 +639,7 @@
           <span>링크 복사</span>
         </button>
 
-        <button type="button" class="pill-btn" id="theme-toggle-btn" aria-label="다크/라이트 테마 전환">
+        <button type="button" class="pill-btn" id="theme-toggle-btn" aria-label="라이트/다크 모드 전환" aria-pressed="false" title="라이트/다크 모드 전환">
           <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -598,6 +654,8 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
+          <span class="theme-label-dark">다크</span>
+          <span class="theme-label-light">라이트</span>
         </button>
       </div>
     </header>
@@ -686,15 +744,43 @@
 
   <script>
     (function () {
+      var STORAGE_KEY = 'golangkorea-social-theme';
       var themeBtn = document.getElementById('theme-toggle-btn');
+      var metaTheme = document.getElementById('meta-theme-color');
+      var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'dark' ? '#121417' : '#F7F7F5');
+        }
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, theme);
+          } catch (_) {}
+        }
+      }
+
+      var initialTheme = document.documentElement.getAttribute('data-theme') ||
+        (mediaQuery && mediaQuery.matches ? 'dark' : 'light');
+      applyTheme(initialTheme, false);
+
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
           var current = document.documentElement.getAttribute('data-theme') || 'light';
-          var next = current === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
+          applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        });
+      }
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener('change', function (event) {
           try {
-            localStorage.setItem('golangkorea-social-theme', next);
+            if (localStorage.getItem(STORAGE_KEY)) return;
           } catch (_) {}
+          applyTheme(event.matches ? 'dark' : 'light', false);
         });
       }
 

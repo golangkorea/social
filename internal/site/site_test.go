@@ -188,6 +188,11 @@ func TestBuildOutput(t *testing.T) {
 		`https://golangkorea.github.io/social/assets/logo.jpg`,
 		`rel="noopener noreferrer"`,
 		`src="assets/logo.jpg"`,
+		`name="color-scheme"`,
+		`id="meta-theme-color"`,
+		`prefers-color-scheme: dark`,
+		`id="theme-toggle-btn"`,
+		`data-theme`,
 	} {
 		if !strings.Contains(htmlStr, requiredFragment) {
 			t.Errorf("index.html missing required fragment %q", requiredFragment)
