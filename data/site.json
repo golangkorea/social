@@ -85,6 +85,13 @@
           "handle": "facebook.com/gdggo",
           "url": "https://www.facebook.com/gdggo",
           "icon": "facebook"
+        },
+        {
+          "title": "YouTube",
+          "subtitle": "세션 발표 영상 · 행사 다시보기 · 커뮤니티 콘텐츠",
+          "handle": "@golangkorea8237",
+          "url": "https://www.youtube.com/@golangkorea8237",
+          "icon": "youtube"
         }
       ]
     },

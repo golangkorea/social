@@ -41,6 +41,7 @@
 | **Threads** | Go 생태계 소식 · 짧은 기술 브리핑 (`@golang.korea`) | https://www.threads.com/@golang.korea?hl=ko |
 | **X (Twitter)** | 실시간 공지 · 글로벌 Go 뉴스 (`@GolangKorea`) | https://x.com/GolangKorea |
 | **Facebook** | 공식 페이지 · 커뮤니티 소식 | https://www.facebook.com/gdggo |
+| **YouTube** | 세션 발표 영상 · 행사 다시보기 · 커뮤니티 콘텐츠 (`@golangkorea8237`) | https://www.youtube.com/@golangkorea8237 |
 
 ### 링크드인 네트워킹
 
@@ -137,7 +138,7 @@ go run . -out dist
 }
 ```
 
-- **지원되는 `icon` 키**: `discord`, `slack`, `github`, `instagram`, `threads`, `x`, `facebook`, `linkedin`
+- **지원되는 `icon` 키**: `discord`, `slack`, `github`, `instagram`, `threads`, `x`, `facebook`, `linkedin`, `youtube`
 - **지원되는 `accent` 색상**: `cyan`, `yellow`, `pink`, `green` (생략 가능)
 - **URL 규칙**: `http://` 또는 `https://` 스킴과 유효한 호스트를 가진 URL만 허용됩니다.
 - **상단 티커 & CTA 배너 (`announcement`)**: `badge`, `title`, `subtitle`, `button_text`, `url`, `ticker[]`를 설정하면 페이지 최상단 전광판 마퀴(Marquee)와 상단 지원 버튼 배너가 함께 렌더링됩니다.

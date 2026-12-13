@@ -22,6 +22,7 @@ var expectedSocialURLs = []string{
 	"https://www.linkedin.com/company/gdg-golang-korea/",
 	"https://www.linkedin.com/groups/14515625/",
 	"https://discord.gg/v75QvczKCh",
+	"https://www.youtube.com/@golangkorea8237",
 }
 
 func TestLoadProjectConfig(t *testing.T) {
@@ -223,6 +224,7 @@ func TestBuildOutput(t *testing.T) {
 		`GDG Golang Korea 운영진 상시모집`,
 		`class="ticker-bar"`,
 		`class="recruit-cta"`,
+		`class="icon-badge icon-youtube"`,
 	} {
 		if !strings.Contains(htmlStr, requiredFragment) {
 			t.Errorf("index.html missing required fragment %q", requiredFragment)
