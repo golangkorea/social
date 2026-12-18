@@ -23,6 +23,10 @@ var expectedSocialURLs = []string{
 	"https://www.linkedin.com/groups/14515625/",
 	"https://discord.gg/v75QvczKCh",
 	"https://www.youtube.com/@golangkorea8237",
+	"https://golangkorea.github.io/social-posts/",
+	"https://golangkorea.github.io/social-posts/news/",
+	"https://golangkorea.github.io/effective-go/",
+	"https://golangkorea.github.io/golang-spec/",
 }
 
 func TestLoadProjectConfig(t *testing.T) {
@@ -225,6 +229,11 @@ func TestBuildOutput(t *testing.T) {
 		`class="ticker-bar"`,
 		`class="recruit-cta"`,
 		`class="icon-badge icon-youtube"`,
+		`class="icon-badge icon-archive"`,
+		`class="icon-badge icon-news"`,
+		`class="icon-badge icon-book"`,
+		`class="icon-badge icon-spec"`,
+		`아카이브 &amp; 한국어 문서`,
 	} {
 		if !strings.Contains(htmlStr, requiredFragment) {
 			t.Errorf("index.html missing required fragment %q", requiredFragment)

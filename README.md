@@ -50,6 +50,15 @@
 | **LinkedIn 공식 페이지** | GDG Golang Korea 공식 페이지 | https://www.linkedin.com/company/gdg-golang-korea/ |
 | **LinkedIn 커뮤니티 그룹** | 한국 Go 개발자 네트워킹 그룹 | https://www.linkedin.com/groups/14515625/ |
 
+### 아카이브 & 한국어 문서
+
+| 항목 | 설명 | 링크 |
+| :--- | :--- | :--- |
+| **소셜 포스트 & 카드뉴스 아카이브** | 공식 기술 블로그 큐레이션 · 카드뉴스 아카이브 | https://golangkorea.github.io/social-posts/ |
+| **Golang News** | 월간 Go 생태계 기술 소식 한국어 큐레이션 | https://golangkorea.github.io/social-posts/news/ |
+| **Effective Go 한국어판** | 효과적인 Go 프로그래밍 공식 가이드 한국어 번역 | https://golangkorea.github.io/effective-go/ |
+| **Go 언어 명세 한국어판** | Go 프로그래밍 언어 공식 명세 (Go 1.27 한국어판) | https://golangkorea.github.io/golang-spec/ |
+
 ---
 
 ## 주요 특징
@@ -138,7 +147,7 @@ go run . -out dist
 }
 ```
 
-- **지원되는 `icon` 키**: `discord`, `slack`, `github`, `instagram`, `threads`, `x`, `facebook`, `linkedin`, `youtube`
+- **지원되는 `icon` 키**: `discord`, `slack`, `github`, `instagram`, `threads`, `x`, `facebook`, `linkedin`, `youtube`, `archive`, `news`, `book`, `spec`
 - **지원되는 `accent` 색상**: `cyan`, `yellow`, `pink`, `green` (생략 가능)
 - **URL 규칙**: `http://` 또는 `https://` 스킴과 유효한 호스트를 가진 URL만 허용됩니다.
 - **상단 티커 & CTA 배너 (`announcement`)**: `badge`, `title`, `subtitle`, `button_text`, `url`, `ticker[]`를 설정하면 페이지 최상단 전광판 마퀴(Marquee)와 상단 지원 버튼 배너가 함께 렌더링됩니다.

@@ -116,6 +116,42 @@
           "icon": "linkedin"
         }
       ]
+    },
+    {
+      "id": "resources",
+      "title": "아카이브 & 한국어 문서",
+      "label": "DOCS & ARCHIVE",
+      "accent": "green",
+      "links": [
+        {
+          "title": "소셜 포스트 & 카드뉴스 아카이브",
+          "subtitle": "공식 기술 블로그 큐레이션 · 카드뉴스 아카이브",
+          "handle": "golangkorea.github.io/social-posts",
+          "url": "https://golangkorea.github.io/social-posts/",
+          "icon": "archive"
+        },
+        {
+          "title": "Golang News",
+          "subtitle": "월간 Go 생태계 기술 소식 한국어 큐레이션",
+          "handle": "golangkorea.github.io/social-posts/news",
+          "url": "https://golangkorea.github.io/social-posts/news/",
+          "icon": "news"
+        },
+        {
+          "title": "Effective Go 한국어판",
+          "subtitle": "효과적인 Go 프로그래밍 공식 가이드 한국어 번역",
+          "handle": "golangkorea.github.io/effective-go",
+          "url": "https://golangkorea.github.io/effective-go/",
+          "icon": "book"
+        },
+        {
+          "title": "Go 언어 명세 한국어판",
+          "subtitle": "Go 프로그래밍 언어 공식 명세 (Go 1.27 한국어판)",
+          "handle": "golangkorea.github.io/golang-spec",
+          "url": "https://golangkorea.github.io/golang-spec/",
+          "icon": "spec"
+        }
+      ]
     }
   ]
 }
